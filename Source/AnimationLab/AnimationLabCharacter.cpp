@@ -11,6 +11,7 @@
 #include "EnhancedInputSubsystems.h"
 #include "InputActionValue.h"
 #include "AnimationLab.h"
+#include "Engine/Engine.h"
 
 AAnimationLabCharacter::AAnimationLabCharacter()
 {
@@ -171,7 +172,21 @@ void AAnimationLabCharacter::Tick(float DeltaTime)
 	// Check whether the character is jumping or falling
 	bIsAirborne = GetCharacterMovement()->IsFalling();
 	
-	
+	if (GEngine && IsLocallyControlled())
+	{
+		GEngine->AddOnScreenDebugMessage(
+			1,
+			0.0f,
+			FColor::Cyan,
+			FString::Printf(
+				TEXT("Speed: %.1f\nDirection: %.1f\nAirborne: %s\nSprinting: %s"),
+				Speed,
+				Direction,
+				bIsAirborne ? TEXT("True") : TEXT("False"),
+				bIsSprinting ? TEXT("True") : TEXT("False")
+			)
+		);
+	}
 }
 
 void AAnimationLabCharacter::StartSprint()
