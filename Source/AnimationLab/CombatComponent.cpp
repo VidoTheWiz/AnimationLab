@@ -68,6 +68,19 @@ void UCombatComponent::Attack()
 	if (bHit && IsValid(Hit.GetActor()))
 	{
 		AActor* Target = Hit.GetActor();
+		
+		if (GEngine)
+		{
+			GEngine->AddOnScreenDebugMessage(
+				-1,
+				3.0f,
+				FColor::Cyan,
+				FString::Printf(
+					TEXT("Hit Actor: %s"),
+					*Target->GetName()
+				)
+			);
+		}
 
 		UHealthComponent* Health =
 			Target->FindComponentByClass<UHealthComponent>();
