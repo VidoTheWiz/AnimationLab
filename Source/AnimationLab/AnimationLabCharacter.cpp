@@ -12,6 +12,7 @@
 #include "InputActionValue.h"
 #include "AnimationLab.h"
 #include "Engine/Engine.h"
+#include "CombatComponent.h"
 
 AAnimationLabCharacter::AAnimationLabCharacter()
 {
@@ -51,6 +52,11 @@ AAnimationLabCharacter::AAnimationLabCharacter()
 
 	// Note: The skeletal mesh and anim blueprint references on the Mesh component (inherited from Character) 
 	// are set in the derived blueprint asset named ThirdPersonCharacter (to avoid direct content references in C++)
+	
+	CombatComponent =
+	CreateDefaultSubobject<UCombatComponent>(
+		TEXT("CombatComponent")
+	);
 }
 
 void AAnimationLabCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -61,6 +67,17 @@ void AAnimationLabCharacter::SetupPlayerInputComponent(UInputComponent* PlayerIn
 		// Jumping
 		EnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Started, this, &ACharacter::Jump);
 		EnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Completed, this, &ACharacter::StopJumping);
+		
+		// Attacking
+		if (AttackAction)
+		{
+			EnhancedInputComponent->BindAction(
+				AttackAction,
+				ETriggerEvent::Started,
+				this,
+				&AAnimationLabCharacter::StartAttack
+			);
+		}
 		
 		// Sprinting
 		if (SprintAction)
@@ -199,4 +216,12 @@ void AAnimationLabCharacter::StopSprint()
 {
 	bIsSprinting = false;
 	GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
+}
+
+void AAnimationLabCharacter::StartAttack()
+{
+	if (CombatComponent)
+	{
+		CombatComponent->Attack();
+	}
 }
