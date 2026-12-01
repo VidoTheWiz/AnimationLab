@@ -1,0 +1,99 @@
+#include "CombatComponent.h"
+#include "HealthComponent.h"
+#include "GameFramework/Pawn.h"
+#include "GameFramework/Controller.h"
+#include "Kismet/GameplayStatics.h"
+#include "DrawDebugHelpers.h"
+#include "Engine/World.h"
+#include "Engine/Engine.h"
+#include "TimerManager.h"
+
+UCombatComponent::UCombatComponent()
+{
+	PrimaryComponentTick.bCanEverTick = false;
+}
+
+void UCombatComponent::Attack()
+{
+	AActor* Owner = GetOwner();
+
+	if (!Owner || !GetWorld() || bIsAttacking)
+	{
+		return;
+	}
+
+	APawn* Pawn = Cast<APawn>(Owner);
+
+	if (!Pawn || !Pawn->GetController())
+	{
+		return;
+	}
+
+	bIsAttacking = true;
+
+	FVector Start;
+	FRotator Rotation;
+
+	Pawn->GetController()->GetPlayerViewPoint(
+		Start, Rotation
+	);
+
+	FVector End = Start +
+		Rotation.Vector() * AttackRange;
+
+	FHitResult Hit;
+
+	FCollisionQueryParams Params;
+	Params.AddIgnoredActor(Owner);
+
+	bool bHit = GetWorld()->LineTraceSingleByChannel(
+		Hit,
+		Start,
+		End,
+		ECC_Visibility,
+		Params
+	);
+
+	DrawDebugLine(
+		GetWorld(),
+		Start,
+		bHit ? Hit.ImpactPoint : End,
+		bHit ? FColor::Green : FColor::Red,
+		false,
+		1.0f,
+		0,
+		2.0f
+	);
+
+	if (bHit && IsValid(Hit.GetActor()))
+	{
+		AActor* Target = Hit.GetActor();
+
+		UHealthComponent* Health =
+			Target->FindComponentByClass<UHealthComponent>();
+
+		if (Health && !Health->bIsDead)
+		{
+			UGameplayStatics::ApplyDamage(
+				Target,
+				AttackDamage,
+				Pawn->GetController(),
+				Owner,
+				nullptr
+			);
+		}
+	}
+
+	GetWorld()->GetTimerManager().SetTimer(
+		AttackTimerHandle,
+		this,
+		&UCombatComponent::ResetAttack,
+		FMath::Max(0.01f, AttackCooldown),
+		false
+	);
+}
+
+void UCombatComponent::ResetAttack()
+{
+	bIsAttacking = false;
+}
