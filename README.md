@@ -118,3 +118,71 @@ The existing movement, sprinting, jumping, and animation architecture remains fu
 ## Technical Challenge
 
 One technical issue I encountered was that the character's animations stopped playing after modifying the Animation Blueprint. I discovered that the incorrect execution pin was connected during initialization. Correcting the connection restored the animations and allowed the Animation Blueprint to receive the character's state correctly.
+
+## Lab 10 – Autonomous AI & Systems Integration
+
+### Project Overview
+
+Lab 10 expands upon the character animation system developed in Lab 08 and the combat and health systems developed in Lab 09. The goal was to create an autonomous enemy capable of sensing the player, making decisions, navigating the environment, and attacking through existing gameplay systems.
+
+### Implemented Features
+
+- C++ AI Controller
+- NavMesh navigation and pathfinding
+- Line-of-sight player detection
+- Blackboard decision-state management
+- Behavior Tree with Selectors, Sequences, and Decorators
+- Idle, pursuit, attack, search, and return behaviors
+- Custom C++ attack task
+- Reusable Combat and Health Components
+- Shared player and enemy Animation Blueprint
+- Configurable search timeout
+- Enemy death and AI shutdown
+
+### Architecture and Responsibilities
+
+The AI Controller detects the player and updates the Blackboard with information such as the target, attack range, and last known location. The Behavior Tree uses this information to determine which behavior should be performed.
+
+The Combat Component handles attack execution, hit detection, damage, and cooldowns for both the player and enemy. The Health Component manages health reduction and death. The Animation Blueprint reads gameplay state to determine which animations should play.
+
+This architecture separates decision-making, combat, health, and animation responsibilities while allowing both player-controlled and AI-controlled characters to reuse the same gameplay systems.
+
+### Independent Systems Improvement
+
+My independent improvement was a configurable search timeout. When the enemy loses sight of the player, it searches the player's last known location before returning to its original position.
+
+The search duration can be modified directly in the Unreal Editor without changing the underlying C++ code. This improves configurability and allows future enemies to have different search behaviors while using the same AI architecture.
+
+### Technical Challenges
+
+One integration challenge was getting the enemy's locomotion animation to play while using NavMesh navigation. The Animation Blueprint originally required both movement speed and acceleration to activate locomotion. This caused the enemy to move without playing its walking animation.
+
+I resolved this issue by making the locomotion condition depend on ground speed rather than requiring acceleration. This allowed both player-controlled and AI-controlled characters to reuse the same Animation Blueprint.
+
+Another challenge involved a Live Coding class-reference mismatch between the Combat Component and Animation Blueprint. Performing a full project rebuild and repairing the Blueprint references resolved the issue.
+
+### Validation
+
+The following functionality was tested successfully:
+
+- AI navigation
+- Player detection
+- Idle behavior
+- Player pursuit
+- Attack range and damage
+- Lost-target search behavior
+- Return to starting location
+- Enemy damage and death
+- Shared locomotion and attack animations
+- Configurable AI settings
+
+### Development Tools
+
+- Unreal Engine 5.8
+- C++
+- JetBrains Rider
+- Blueprints
+- Behavior Trees
+- Blackboards
+- NavMesh
+- GitHub
