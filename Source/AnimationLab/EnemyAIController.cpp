@@ -4,6 +4,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "CombatComponent.h"
 #include "HealthComponent.h"
+#include "BrainComponent.h"
 
 AEnemyAIController::AEnemyAIController()
 {
@@ -47,6 +48,16 @@ void AEnemyAIController::Tick(float DeltaTime)
     {
         StopMovement();
         ClearFocus(EAIFocusPriority::Gameplay);
+
+        if (GetBrainComponent())
+        {
+            GetBrainComponent()->StopLogic(
+                TEXT("Enemy Defeated")
+            );
+        }
+
+        SetActorTickEnabled(false);
+
         return;
     }
 

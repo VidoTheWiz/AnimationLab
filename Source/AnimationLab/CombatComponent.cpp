@@ -13,7 +13,7 @@ UCombatComponent::UCombatComponent()
 	PrimaryComponentTick.bCanEverTick = false;
 }
 
-void UCombatComponent::Attack()
+void UCombatComponent::Attack(AActor* AttackTarget)
 {
 	AActor* Owner = GetOwner();
 
@@ -32,14 +32,30 @@ void UCombatComponent::Attack()
 	bIsAttacking = true;
 
 	FVector Start;
-	FRotator Rotation;
+	FVector End;
 
-	Pawn->GetController()->GetPlayerViewPoint(
-		Start, Rotation
-	);
+	if (IsValid(AttackTarget))
+	{
+		// AI attack
+		Start = Owner->GetActorLocation();
 
-	FVector End = Start +
-		Rotation.Vector() * AttackRange;
+		FVector Direction =
+			(AttackTarget->GetActorLocation() - Start)
+			.GetSafeNormal();
+
+		End = Start + Direction * AttackRange;
+	}
+	else
+	{
+		// Existing player attack
+		FRotator Rotation;
+
+		Pawn->GetController()->GetPlayerViewPoint(
+			Start, Rotation
+		);
+
+		End = Start + Rotation.Vector() * AttackRange;
+	}
 
 	FHitResult Hit;
 

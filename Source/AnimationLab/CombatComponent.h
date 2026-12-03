@@ -25,7 +25,7 @@ public:
 	bool bIsAttacking = false;
 
 	UFUNCTION(BlueprintCallable, Category = "Combat")
-	void Attack();
+	void Attack(AActor* AttackTarget = nullptr);
 
 private:
 	FTimerHandle AttackTimerHandle;
