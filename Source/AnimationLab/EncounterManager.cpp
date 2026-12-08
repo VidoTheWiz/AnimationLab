@@ -128,7 +128,7 @@ void AEncounterManager::SpawnWave()
         return;
     }
 
-    if (GEngine)
+    /*if (GEngine)
     {
         GEngine->AddOnScreenDebugMessage(
             -1,
@@ -140,7 +140,7 @@ void AEncounterManager::SpawnWave()
                 EnemiesRemaining
             )
         );
-    }
+    }*/
 }
 
 void AEncounterManager::CheckEnemies()
@@ -178,7 +178,7 @@ void AEncounterManager::CheckEnemies()
 
         bWaitingForNextWave = true;
 
-        if (GEngine)
+        /*if (GEngine)
         {
             GEngine->AddOnScreenDebugMessage(
                 -1,
@@ -186,7 +186,7 @@ void AEncounterManager::CheckEnemies()
                 FColor::Green,
                 TEXT("Wave Complete!")
             );
-        }
+        }*/
 
         GetWorldTimerManager().SetTimer(
             WaveTimerHandle,
@@ -205,7 +205,7 @@ void AEncounterManager::CompleteEncounter()
 
     OnEncounterCompleted.Broadcast();
 
-    if (GEngine)
+    /*if (GEngine)
     {
         GEngine->AddOnScreenDebugMessage(
             -1,
@@ -213,5 +213,5 @@ void AEncounterManager::CompleteEncounter()
             FColor::Green,
             TEXT("Encounter Completed!")
         );
-    }
+    }*/
 }

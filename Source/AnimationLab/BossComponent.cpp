@@ -101,7 +101,7 @@ void UBossComponent::EnterEnragedPhase()
 
     OnBossEnraged.Broadcast();
 
-    if (GEngine)
+    /*if (GEngine)
     {
         GEngine->AddOnScreenDebugMessage(
             -1,
@@ -109,7 +109,7 @@ void UBossComponent::EnterEnragedPhase()
             FColor::Red,
             TEXT("THE FALLEN GUARDIAN IS ENRAGED!")
         );
-    }
+    }*/
 
     SetComponentTickEnabled(false);
 }

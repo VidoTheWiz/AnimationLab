@@ -189,7 +189,7 @@ void AAnimationLabCharacter::Tick(float DeltaTime)
 	// Check whether the character is jumping or falling
 	bIsAirborne = GetCharacterMovement()->IsFalling();
 	
-	if (GEngine && IsLocallyControlled())
+	/*if (GEngine && IsLocallyControlled())
 	{
 		GEngine->AddOnScreenDebugMessage(
 			1,
@@ -203,7 +203,7 @@ void AAnimationLabCharacter::Tick(float DeltaTime)
 				bIsSprinting ? TEXT("True") : TEXT("False")
 			)
 		);
-	}
+	}*/
 }
 
 void AAnimationLabCharacter::StartSprint()
