@@ -189,7 +189,7 @@ void AAnimationLabCharacter::Tick(float DeltaTime)
 	// Check whether the character is jumping or falling
 	bIsAirborne = GetCharacterMovement()->IsFalling();
 	
-	if (GEngine && IsLocallyControlled())
+	/*if (GEngine && IsLocallyControlled())
 	{
 		GEngine->AddOnScreenDebugMessage(
 			1,
@@ -203,7 +203,7 @@ void AAnimationLabCharacter::Tick(float DeltaTime)
 				bIsSprinting ? TEXT("True") : TEXT("False")
 			)
 		);
-	}
+	}*/
 }
 
 void AAnimationLabCharacter::StartSprint()
@@ -222,6 +222,21 @@ void AAnimationLabCharacter::StartAttack()
 {
 	if (CombatComponent)
 	{
+		// Face the camera direction before attacking
+		if (Controller)
+		{
+			FRotator CameraRotation = Controller->GetControlRotation();
+
+			FRotator AttackRotation = FRotator(
+				0.0f,
+				CameraRotation.Yaw,
+				0.0f
+			);
+
+			SetActorRotation(AttackRotation);
+		}
+
+		// Existing attack functionality
 		CombatComponent->Attack();
 	}
 }

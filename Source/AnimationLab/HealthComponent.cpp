@@ -42,7 +42,7 @@ void UHealthComponent::HandleDamage(
 		MaxHealth
 	);
 
-	if (GEngine)
+	/*if (GEngine)
 	{
 		GEngine->AddOnScreenDebugMessage(
 			-1,
@@ -55,7 +55,7 @@ void UHealthComponent::HandleDamage(
 				MaxHealth
 			)
 		);
-	}
+	}*/
 
 	if (CurrentHealth <= 0.0f)
 	{
@@ -65,7 +65,7 @@ void UHealthComponent::HandleDamage(
 		GetOwner()->SetActorHiddenInGame(true);
 		GetOwner()->SetActorTickEnabled(false);
 
-		if (GEngine)
+		/*if (GEngine)
 		{
 			GEngine->AddOnScreenDebugMessage(
 				-1,
@@ -73,6 +73,6 @@ void UHealthComponent::HandleDamage(
 				FColor::Red,
 				TEXT("Target Defeated!")
 			);
-		}
+		}*/
 	}
 };

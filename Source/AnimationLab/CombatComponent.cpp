@@ -70,7 +70,7 @@ void UCombatComponent::Attack(AActor* AttackTarget)
 		Params
 	);
 
-	DrawDebugLine(
+	/*DrawDebugLine(
 		GetWorld(),
 		Start,
 		bHit ? Hit.ImpactPoint : End,
@@ -79,13 +79,13 @@ void UCombatComponent::Attack(AActor* AttackTarget)
 		1.0f,
 		0,
 		2.0f
-	);
+	);*/
 
 	if (bHit && IsValid(Hit.GetActor()))
 	{
 		AActor* Target = Hit.GetActor();
 		
-		if (GEngine)
+		/*if (GEngine)
 		{
 			GEngine->AddOnScreenDebugMessage(
 				-1,
@@ -97,6 +97,7 @@ void UCombatComponent::Attack(AActor* AttackTarget)
 				)
 			);
 		}
+		*/
 
 		UHealthComponent* Health =
 			Target->FindComponentByClass<UHealthComponent>();
