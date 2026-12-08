@@ -222,6 +222,21 @@ void AAnimationLabCharacter::StartAttack()
 {
 	if (CombatComponent)
 	{
+		// Face the camera direction before attacking
+		if (Controller)
+		{
+			FRotator CameraRotation = Controller->GetControlRotation();
+
+			FRotator AttackRotation = FRotator(
+				0.0f,
+				CameraRotation.Yaw,
+				0.0f
+			);
+
+			SetActorRotation(AttackRotation);
+		}
+
+		// Existing attack functionality
 		CombatComponent->Attack();
 	}
 }
